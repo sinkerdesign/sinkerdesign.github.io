@@ -64,10 +64,6 @@ nav .links a:hover{color:var(--a1)}
 .btn{padding:14px 32px;border-radius:12px;font-weight:800;font-size:15.5px;text-decoration:none;transition:all .45s var(--ease);border:1px solid transparent;display:inline-block}
 .btn-main{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;box-shadow:0 12px 30px rgba(37,99,235,.35)}
 .btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(13,148,136,.35)}
-.btn-main::after{content:'\2190';display:inline-block;margin-inline-start:9px;transition:transform .35s var(--ease)}
-html[dir="ltr"] .btn-main::after{content:'\2192'}
-.btn-main:hover::after{transform:translateX(-4px)}
-html[dir="ltr"] .btn-main:hover::after{transform:translateX(4px)}
 .btn-ghost{background:var(--card);border-color:var(--stroke);color:var(--txt);box-shadow:var(--shadow)}
 .btn-ghost:hover{transform:translateY(-3px);border-color:var(--a2)}
 .marquee{margin:56px 0 6px;border-block:1px solid var(--stroke);padding:16px 0;overflow:hidden;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -153,12 +149,11 @@ footer .sig b{color:var(--txt)}
 #topBtn.show{opacity:1;pointer-events:auto}
 @media(max-width:980px){.cards4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.cards,.works,.quotes{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.pillars{grid-template-columns:1fr}}
-@media(max-width:860px){.skills{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav .links a{display:none}nav .links a.cta-link{display:block}}
+@media(max-width:860px){.skills{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){
- nav{justify-content:center;padding:12px 10px;row-gap:10px}
- .logo{width:100%;text-align:center;font-size:22px}
- nav .links{width:100%;justify-content:center;flex-wrap:wrap;gap:10px}
- .langbar{flex-shrink:0}
+ nav{justify-content:space-between;flex-wrap:nowrap;padding:12px 14px}
+ .logo{width:auto;text-align:start;font-size:20px;flex-shrink:1;min-width:0}
+ .logo small{display:none}
  .langbar button{padding:6px 11px;font-size:12.5px}
  .hero{padding:40px 0 22px}
  .hero h1{font-size:clamp(36px,11vw,88px)}
@@ -260,7 +255,7 @@ html[data-theme="dark"] .hv-orbit{border-color:rgba(56,189,248,.4)}
 /* ===== FOOTER TELEGRAM CTA · pro redesign (2026-12-06) =====
    Pill button: Telegram glyph in a frosted circle (no emoji, no @handle),
    deep blue→teal gradient, top highlight + soft shadow, shine sweep on
-   hover, arrow nudges forward. Label is text only: "ارتباط با ما در تلگرام". */
+   hover. Label is text only: "ارتباط با ما در تلگرام". */
 a.btn-telegram{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:12px;padding-block:10px;padding-inline-start:12px;padding-inline-end:24px;border-radius:999px;background:linear-gradient(135deg,#1d6ff2 0%,#0ea5e9 55%,#0d9488 100%);color:#fff;font-size:16.5px;font-weight:800;letter-spacing:.1px;border:1px solid rgba(255,255,255,.38);box-shadow:0 14px 30px rgba(14,116,233,.32),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 a.btn-telegram:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(14,116,233,.4),inset 0 1px 0 rgba(255,255,255,.5)}
 a.btn-telegram:active{transform:translateY(-1px)}
@@ -270,11 +265,6 @@ a.btn-telegram:hover::before{transform:translateX(-160%)}
 a.btn-telegram>*{position:relative;z-index:1}
 .tg-ico{width:38px;height:38px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .tg-ico svg{width:20px;height:20px;fill:#fff;display:block}
-.tg-arrow{line-height:1;font-size:18px;transition:transform .35s var(--ease)}
-.tg-arrow::before{content:'\2190'}
-html[dir="ltr"] .tg-arrow::before{content:'\2192'}
-a.btn-telegram:hover .tg-arrow{transform:translateX(-4px)}
-html[dir="ltr"] a.btn-telegram:hover .tg-arrow{transform:translateX(4px)}
 @media(max-width:640px){a.btn-telegram{padding-block:8px;padding-inline-start:10px;padding-inline-end:20px;font-size:15px;gap:10px}.tg-ico{width:34px;height:34px}.tg-ico svg{width:18px;height:18px}}
 /* ===== PRO POLISH · senior-studio pass (2026-12-06) =====
    Audit fixes: SVG icons only (no emoji), disciplined blue/teal palette,
@@ -312,7 +302,7 @@ footer{scroll-margin-top:40px}
 .foot-links a:hover{color:var(--a1)}
 #topBtn{width:44px;height:44px;bottom:16px;opacity:.92}
 .btn:focus-visible,.cta-link:focus-visible,nav .links a:focus-visible,.qa button:focus-visible,.langbar button:focus-visible,.theme-btn:focus-visible,.gbtn:focus-visible,.dpad button:focus-visible{outline:3px solid rgba(37,99,235,.5);outline-offset:2px}
-@media(max-width:640px){nav{position:static;margin-top:12px}.hero{margin-top:12px}}
+@media(max-width:640px){.hero{margin-top:12px}}
 
 /* ===== FIX PACK · senior audit fixes (2026-12-07) =====
    Visible copy unchanged (except spacing hardening). All rules below
@@ -345,20 +335,24 @@ html[data-theme="light"] .hero h1 .grad{background:linear-gradient(90deg,#1d4ed8
 .scope span{white-space:nowrap}
 
 /* P2 — Mobile nav: hamburger reveals the section links (<=860px). */
-.nav-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.nav-actions .cta-link{color:var(--mut);text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap}
-.nav-actions .cta-link:hover{color:var(--a1)}
+.nav-actions{display:flex;gap:10px;align-items:center;flex-wrap:nowrap;flex-shrink:0}
+.cta-link{color:var(--mut);text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap}
+.cta-link:hover{color:var(--a1)}
 .nav-toggle{display:none}
 @media(max-width:860px){
+ nav{flex-wrap:nowrap}
  .nav-toggle{display:inline-grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:12px;border:1px solid var(--stroke);background:var(--card);color:var(--txt);cursor:pointer;box-shadow:var(--shadow-sm)}
  nav .links{display:none;position:absolute;top:calc(100% + 10px);inset-inline:0;flex-direction:column;align-items:stretch;gap:4px;background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:10px;box-shadow:var(--shadow-lg);z-index:51}
  nav.menu-open .links{display:flex}
  nav .links a{display:block;padding:12px 14px;border-radius:10px}
  nav .links a:hover{background:rgba(37,99,235,.08)}
+ nav .links a.cta-link{font-weight:800;color:var(--a1)}
+ nav .links .langbar{align-self:center;margin:6px 0 2px}
 }
 @media(max-width:640px){
- nav{position:relative;justify-content:space-between;padding:12px 14px;row-gap:8px}
- .logo{width:auto;text-align:start}
+ nav{position:relative;top:auto;justify-content:space-between;flex-wrap:nowrap;padding:12px 14px}
+ .logo{width:auto;text-align:start;font-size:20px;flex-shrink:1;min-width:0}
+ .logo small{display:none}
  nav .links{width:auto;justify-content:flex-start}
 }
 
@@ -386,12 +380,12 @@ html[data-theme="light"] .hero h1 .grad{background:linear-gradient(90deg,#1d4ed8
     <div class="logo en">Sinker <span class="grad">Design</span><small class="en">DESIGN · CODE · AUTOMATE</small></div>
     <div class="links" id="navLinks">
       <a href="#skills" data-i18n="navSkills">مهارت‌ها</a><a href="#services" data-i18n="navServices">تخصص‌ها</a><a href="#game" data-i18n="navGame">بازی</a><a href="#process" data-i18n="navProcess">روند کار</a><a href="#faq" data-i18n="navFaq">سؤال‌های رایج</a>
-    </div>
-    <div class="nav-actions">
       <a class="cta-link" href="https://t.me/samelike" target="_blank" rel="noopener" data-i18n="navContact">ارتباط با ما</a>
       <div class="langbar">
         <button data-lang="fa" class="on">فارسی</button><button data-lang="ar">العربية</button><button data-lang="en" class="en">EN</button>
       </div>
+    </div>
+    <div class="nav-actions">
       <button id="themeBtn" class="theme-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="منو"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -533,7 +527,7 @@ html[data-theme="light"] .hero h1 .grad{background:linear-gradient(90deg,#1d4ed8
   <footer id="contact">
     <div class="big reveal" data-i18n="footBig">پروژه بعدی‌تان می‌تواند همان کاری باشد<br>که بازار درباره‌اش حرف می‌زند.</div>
     <p class="reveal" data-i18n="footP">از یک ایده خام تا محصولی در سطح جهانی — کنار شما هستیم.</p>
-    <div class="cta reveal"><a class="btn btn-telegram" href="https://t.me/samelike" target="_blank" rel="noopener" aria-label="ارتباط با ما در تلگرام"><span class="tg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><span data-i18n="footCta">ارتباط با ما در تلگرام</span><span class="tg-arrow" aria-hidden="true"></span></a></div>
+    <div class="cta reveal"><a class="btn btn-telegram" href="https://t.me/samelike" target="_blank" rel="noopener" aria-label="ارتباط با ما در تلگرام"><span class="tg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><span data-i18n="footCta">ارتباط با ما در تلگرام</span></a></div>
     <div class="foot-links"><a href="#skills" data-i18n="navSkills">مهارت‌ها</a><a href="#services" data-i18n="navServices">تخصص‌ها</a><a href="#process" data-i18n="navProcess">روند کار</a><a href="#faq" data-i18n="navFaq">سؤال‌های رایج</a><a href="https://t.me/samelike" target="_blank" rel="noopener" data-i18n="navContact">ارتباط با ما</a></div>
     <div class="sig">© 2026&nbsp;<b class="en">Sinker Design</b>&nbsp;—&nbsp;<span data-i18n="footSig">استودیوی طراحی، کدنویسی و ایجنت‌های هوش مصنوعی</span></div>
   </footer>
