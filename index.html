@@ -36,7 +36,7 @@ body{background:var(--bg);color:var(--txt);font-family:'Vazirmatn',system-ui,san
 ::selection{background:var(--a1);color:#fff}
 #progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--grad);background-size:300% 100%;z-index:60;animation:shine 5s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
-.grad{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.grad{background:var(--grad);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:#2563eb;-webkit-text-fill-color:transparent;animation:none}
 .wrap{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:0 22px}
 nav{position:sticky;top:12px;z-index:50;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;margin:12px 0 0;background:var(--card);border:1px solid var(--stroke);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
 .logo{font-size:24px;font-weight:900;white-space:nowrap}
@@ -227,41 +227,35 @@ html[data-theme="dark"] .bar{background:var(--card);box-shadow:var(--inset)}
 .gamecard{padding:20px}
 @media(max-width:640px){.hero{padding:36px 16px 26px;margin-top:12px;border-radius:22px}}
 
-/* ===== HERO 3D · light CSS-only depth (2026-11-10) =====
-   No Three.js, no images: soft clay shapes + parallax.
-   Layer sits behind the text; hero clips it with its round corners. */
-.hero{position:relative;overflow:hidden}
-.hero3d{position:absolute;inset:0;pointer-events:none;z-index:0}
-.hero>*:not(.hero3d){position:relative;z-index:1}
-.hero3d .h3d{position:absolute;will-change:transform}
-.hero3d .shape{display:block}
-.blob1{top:-110px;inset-inline-end:-80px}
-.blob2{bottom:-100px;inset-inline-start:-70px}
-.pos-sphere{top:16%;inset-inline-start:5%}
-.pos-ring{top:58%;inset-inline-end:7%}
-.pos-cube{top:6%;inset-inline-end:15%}
-.pos-dot1{top:38%;inset-inline-start:14%}
-.pos-dot2{top:74%;inset-inline-end:22%}
-.blob{width:340px;height:340px;border-radius:50%;filter:blur(28px);animation:hdrift 13s ease-in-out infinite}
-.b-blue{background:radial-gradient(circle at 40% 40%,rgba(37,99,235,.55),rgba(37,99,235,0) 68%)}
-.b-teal{background:radial-gradient(circle at 40% 40%,rgba(13,148,136,.5),rgba(13,148,136,0) 68%)}
-.sphere{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#bfdbfe 45%,#2563eb 100%);box-shadow:16px 22px 38px rgba(37,99,235,.35),inset -8px -10px 20px rgba(30,64,175,.45)}
-.ring{width:118px;height:118px;border-radius:50%;border:15px solid rgba(13,148,136,.55);box-shadow:12px 16px 30px rgba(13,148,136,.28),inset 6px 8px 18px rgba(13,148,136,.25);animation:hring 9s ease-in-out 1s infinite}
-.cube{width:88px;height:88px;border-radius:24px;background:linear-gradient(135deg,#fcd34d,#f59e0b);box-shadow:14px 18px 30px rgba(245,158,11,.38),inset 4px 6px 12px rgba(255,255,255,.65),inset -6px -8px 14px rgba(180,83,9,.35);animation:hcube 8s ease-in-out infinite}
-.dot{border-radius:50%}
-.d-sky{width:20px;height:20px;background:radial-gradient(circle at 35% 30%,#fff,#7dd3fc 55%,#0ea5e9);box-shadow:6px 8px 16px rgba(14,165,233,.4)}
-.d-amber{width:14px;height:14px;background:radial-gradient(circle at 35% 30%,#fff,#fcd34d 55%,#f59e0b);box-shadow:5px 7px 14px rgba(245,158,11,.4)}
-.f1{animation:hfloat 7s ease-in-out infinite}
-.f2{animation:hfloat 9s ease-in-out 1s infinite}
-.f3{animation:hfloat2 6s ease-in-out .5s infinite}
-@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@keyframes hfloat2{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
-@keyframes hdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,14px)}}
-@keyframes hring{0%,100%{transform:rotateX(52deg) translateY(0)}50%{transform:rotateX(52deg) translateY(-12px)}}
-@keyframes hcube{0%,100%{transform:rotate(18deg) translateY(0)}50%{transform:rotate(18deg) translateY(-12px) rotate(6deg)}}
-html[data-theme="dark"] .hero3d{opacity:.75}
-@media(max-width:640px){.hero3d{transform:scale(.68);opacity:.8}.blob{width:260px;height:260px}}
-@media(prefers-reduced-motion:reduce){.hero3d .shape{animation:none}}
+/* ===== HERO VISUAL · CSS-only 3D orb + orbits (2026-12-07) =====
+   Replaces the old hero 3D layer. Own block below the CTA, above the
+   marquee — it never overlaps hero text. No images, no Three.js. */
+.hero-visual{margin:38px auto 0;max-width:560px;height:260px;perspective:900px}
+.hv-stage{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.hv-orb{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#bfdbfe 42%,#2563eb 72%,#0d9488 100%);box-shadow:0 24px 48px rgba(37,99,235,.35),inset -12px -16px 32px rgba(13,148,136,.45),inset 10px 12px 24px rgba(255,255,255,.55);animation:hv-float 6s ease-in-out infinite}
+.hv-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(37,99,235,.38);border-radius:50%;pointer-events:none}
+.hv-orbit::after{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--a2);box-shadow:0 0 10px var(--a2)}
+.hv-orbit-1{width:260px;height:92px;margin:-46px 0 0 -130px;animation:hv-orbit 14s linear infinite}
+.hv-orbit-2{width:330px;height:112px;margin:-56px 0 0 -165px;border-color:rgba(13,148,136,.35);animation:hv-orbit 20s linear infinite reverse}
+.hv-orbit-2::after{background:var(--a3);box-shadow:0 0 10px var(--a3)}
+.hv-tile{position:absolute;display:grid;place-items:center;padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--stroke);box-shadow:var(--shadow-sm);font-family:'Space Grotesk','Vazirmatn',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;color:var(--txt);animation:hv-float 5s ease-in-out infinite}
+.hv-tile-html{left:0;top:16%;transform:rotateY(-16deg) rotateX(6deg);animation-delay:.6s}
+.hv-tile-css{right:0;top:6%;transform:rotateY(16deg) rotateX(6deg);animation-delay:1.4s}
+.hv-tile-ai{right:6%;bottom:8%;transform:rotateY(14deg) rotateX(-4deg);animation-delay:2.2s}
+@keyframes hv-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes hv-orbit{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+html[data-theme="dark"] .hv-orbit{border-color:rgba(56,189,248,.4)}
+@media(max-width:640px){
+ .hero-visual{height:200px;margin-top:28px}
+ .hv-orb{width:118px;height:118px;margin:-59px 0 0 -59px}
+ .hv-orbit-1{width:200px;height:70px;margin:-35px 0 0 -100px}
+ .hv-orbit-2{width:250px;height:86px;margin:-43px 0 0 -125px}
+ .hv-tile{font-size:12px;padding:10px 13px;border-radius:12px}
+ .hv-tile-html{left:0;top:20%}
+ .hv-tile-css{right:0;top:8%}
+ .hv-tile-ai{right:2%;bottom:6%}
+}
+@media (prefers-reduced-motion: reduce){.hv-orb,.hv-tile,.hv-orbit{animation:none!important}}
 
 /* ===== FOOTER TELEGRAM CTA · pro redesign (2026-12-06) =====
    Pill button: Telegram glyph in a frosted circle (no emoji, no @handle),
@@ -318,8 +312,6 @@ footer{scroll-margin-top:40px}
 .foot-links a:hover{color:var(--a1)}
 #topBtn{width:44px;height:44px;bottom:16px;opacity:.92}
 .btn:focus-visible,.cta-link:focus-visible,nav .links a:focus-visible,.qa button:focus-visible,.langbar button:focus-visible,.theme-btn:focus-visible,.gbtn:focus-visible,.dpad button:focus-visible{outline:3px solid rgba(37,99,235,.5);outline-offset:2px}
-@media(max-width:900px){.hero3d .pos-sphere{top:3%;inset-inline-start:auto;inset-inline-end:-16px;width:54px;height:54px}.hero3d .pos-cube{top:38%;inset-inline-end:-10px;width:34px;height:34px}.hero3d .pos-ring{top:auto;bottom:-34px;inset-inline-end:-34px;width:72px;height:72px}.hero3d .pos-dots{inset-inline-start:6%;top:auto;bottom:8%}}
-@media(max-width:640px){.hero3d{transform:none;opacity:.85}}
 @media(max-width:640px){nav{position:static;margin-top:12px}.hero{margin-top:12px}}
 
 /* ===== FIX PACK · senior audit fixes (2026-12-07) =====
@@ -335,8 +327,8 @@ footer{scroll-margin-top:40px}
 .cta{animation:riseIn 1s .36s var(--ease) both}
 @keyframes riseIn{from{transform:translateY(-12px)}to{transform:none}}
 /* P1 — Darken the lightest stops of the "Sinker Design" gradient. */
-.hero h1 .grad{background:linear-gradient(90deg,#2563eb,#0d9488,#0284c7,#2563eb);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
-html[data-theme="light"] .hero h1 .grad{background:linear-gradient(90deg,#1d4ed8,#0f766e,#0369a1,#1d4ed8)}
+.hero h1 .grad{background:linear-gradient(90deg,#2563eb,#0d9488,#0284c7,#2563eb);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:#2563eb;-webkit-text-fill-color:transparent;animation:none}
+html[data-theme="light"] .hero h1 .grad{background:linear-gradient(90deg,#1d4ed8,#0f766e,#0369a1,#1d4ed8);color:#1d4ed8;-webkit-text-fill-color:transparent;animation:none}
 
 /* P2 — Skill bars: solid fill to the end, no fade to near-white. */
 .bar i{background:var(--c)}
@@ -344,19 +336,8 @@ html[data-theme="light"] .hero h1 .grad{background:linear-gradient(90deg,#1d4ed8
 /* P3 — Wider column + bigger game on wide desktop. */
 @media(min-width:1440px){.wrap{max-width:1300px}.gamecard{max-width:580px}#snake{max-width:540px}}
 
-/* P3 — Decorative hero shapes: behind content, off the text on desktop,
-   hidden on small screens (blobs stay, dimmed). */
-.hero3d .h3d{pointer-events:none}
-@media(min-width:901px){
- .hero3d .pos-sphere{top:8%;inset-inline-start:1%}
- .hero3d .pos-cube{top:3%;inset-inline-end:3%}
- .hero3d .pos-ring{top:auto;bottom:5%;inset-inline-end:2%}
-}
-@media(max-width:640px){
- .hero3d .pos-sphere,.hero3d .pos-ring,.hero3d .pos-cube,.hero3d .pos-dot1,.hero3d .pos-dot2{display:none}
- .hero3d{opacity:.55}
- .hero3d .blob{width:220px;height:220px}
-}
+/* Hero 3D layer removed 2026-12-07; new .hero-visual sits in its own
+   block below the CTA — see HERO VISUAL block above. */
 
 /* P3 — Badge / tagline: each language fragment stays on one line. */
 .badge{flex-wrap:wrap;justify-content:center}
@@ -417,15 +398,6 @@ html[data-theme="light"] .hero h1 .grad{background:linear-gradient(90deg,#1d4ed8
   </nav>
 
   <header class="hero">
-  <div class="hero3d" aria-hidden="true">
-    <div class="h3d blob1" data-depth="6"><i class="shape blob b-blue"></i></div>
-    <div class="h3d blob2" data-depth="8"><i class="shape blob b-teal"></i></div>
-    <div class="h3d pos-sphere" data-depth="16"><i class="shape sphere f1"></i></div>
-    <div class="h3d pos-ring" data-depth="22"><i class="shape ring"></i></div>
-    <div class="h3d pos-cube" data-depth="26"><i class="shape cube"></i></div>
-    <div class="h3d pos-dot1" data-depth="32"><i class="shape dot d-sky f3"></i></div>
-    <div class="h3d pos-dot2" data-depth="30"><i class="shape dot d-amber f2"></i></div>
-  </div>
     <div class="badge"><span class="dot"></span><span class="badge-part" data-i18n="badge">آماده همکاری در پروژه‌های بین‌المللی</span><span class="badge-part">— <span data-i18n="badgeEn">Worldwide, Remote</span></span></div>
     <h1><span class="en grad">Sinker Design</span></h1>
     <div class="scope en"><span>DESIGN</span> — <span>CODE</span> — <span>DEBUG</span> — <span>WIDGETS</span> — <span>AI&nbsp;AGENTS</span></div>
@@ -434,6 +406,16 @@ html[data-theme="light"] .hero h1 .grad{background:linear-gradient(90deg,#1d4ed8
     <div class="cta">
       <a class="btn btn-main" href="https://t.me/samelike" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><span data-i18n="ctaStart">شروع پروژه</span></a>
       <a class="btn btn-ghost" href="#services" data-i18n="ctaWorks">دیدن خدمات</a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-stage">
+        <div class="hv-orbit hv-orbit-1"></div>
+        <div class="hv-orbit hv-orbit-2"></div>
+        <div class="hv-orb"></div>
+        <div class="hv-tile hv-tile-html"><span>HTML</span></div>
+        <div class="hv-tile hv-tile-css"><span>CSS</span></div>
+        <div class="hv-tile hv-tile-ai"><span>AI</span></div>
+      </div>
     </div>
     <div class="marquee"><div class="mq-track" id="mq"></div></div>
     <div class="stats">
@@ -581,7 +563,7 @@ typeStep();
  // JS resets them to 0 so the scroll-in animation still plays from 0.
 document.querySelectorAll('.bar i').forEach(function(b){b.style.width='0';});
 document.querySelectorAll('.count').forEach(function(el){el.textContent='0';});
-// Reveal + bars + rings + counters
+// Reveal + bars + counters
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
  e.target.classList.add('in');
  e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
@@ -682,7 +664,7 @@ function draw(){
  for(var g=1;g<N;g++){ctx.fillRect(g*S,0,1,W);ctx.fillRect(0,g*S,W,1);}
  // obstacles
  for(var oi=0;oi<obstacles.length;oi++){var ob=obstacles[oi];ctx.fillStyle='#3b4a5e';rr(ob.x*S+2,ob.y*S+2,S-4,S-4,4);ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(ob.x*S+4,ob.y*S+3,S-8,2);}
- // apple — normal or golden (with a shrinking countdown ring)
+ // apple — normal or golden (with a shrinking countdown circle)
  var ax=food.x*S+S/2,ay=food.y*S+S/2,ar=S/2-2+Math.sin(t*4)*1.4;
  var ag=ctx.createRadialGradient(ax-3,ay-3,1,ax,ay,ar+2);
  if(food.gold){ag.addColorStop(0,'#fff3b0');ag.addColorStop(.55,'#ffd60a');ag.addColorStop(1,'#f59e0b');}
@@ -816,30 +798,6 @@ cv.addEventListener('click',function(){try{cv.focus();}catch(e){}});
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)pause();});},{threshold:0}).observe(cv);}
 document.querySelectorAll('.langbar button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){if(state!=='run')showOverlay(state==='pause'?'pause':state==='over'?'over':'start');refreshButtons();updateDiffName();},0);});});
 reset(null);draw();showOverlay('start');
-})();
-</script>
-<script>
-// Hero 3D parallax — mousemove on desktop, device tilt on mobile.
-// Layers carry data-depth; smooth-lerped so it feels physical, not jumpy.
-(function(){
- const hero=document.querySelector('.hero'),layer=document.querySelector('.hero3d');
- if(!hero||!layer)return;
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const items=[...layer.querySelectorAll('[data-depth]')];
- let tx=0,ty=0,cx=0,cy=0,raf=null;
- function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
-  items.forEach(el=>{const d=+el.dataset.depth||10;
-   el.style.transform='translate3d('+(-cx*d).toFixed(2)+'px,'+(-cy*d).toFixed(2)+'px,0)'});
-  if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001){raf=requestAnimationFrame(loop)}else{raf=null}}
- function move(x,y){tx=x;ty=y;if(!raf)raf=requestAnimationFrame(loop)}
- hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();
-  move((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});
- hero.addEventListener('mouseleave',()=>move(0,0));
- if(matchMedia('(hover: none)').matches&&'DeviceOrientationEvent' in window){
-  addEventListener('deviceorientation',e=>{
-   if(e.gamma==null||e.beta==null)return;
-   move(Math.max(-.5,Math.min(.5,e.gamma/45)),Math.max(-.5,Math.min(.5,(e.beta-45)/45)))},{passive:true});
- }
 })();
 </script>
 <script>
