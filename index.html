@@ -549,7 +549,7 @@ const tEl=document.getElementById('typed');
 const caretEl=document.querySelector('.caret');
 function typeStep(){if(matchMedia('(prefers-reduced-motion: reduce)').matches){tEl.textContent=TYPED[curLang][0];caretEl.style.opacity=0;return;}
  const words=TYPED[curLang],w=words[wi%words.length];tEl.textContent=w.slice(0,ci);caretEl.style.opacity=del?0:1;
- if(!del){ci++;if(ci>w.length){if(wi===0){tEl.textContent=w;caretEl.style.opacity=0;return;}del=true;tTimer=setTimeout(typeStep,1700);return}}
+ if(!del){ci++;if(ci>w.length){del=true;tTimer=setTimeout(typeStep,1700);return}}
  else{ci--;if(ci===0){del=false;wi=(wi+1)%words.length}}
  tTimer=setTimeout(typeStep,del?28:64)}
 typeStep();
