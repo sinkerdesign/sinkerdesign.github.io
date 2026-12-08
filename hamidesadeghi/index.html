@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حمیده صادقی | آرایشگر</title>
+<meta name="description" content="حمیده صادقی — آرایشگر. رزرو نوبت، خدمات، نمونه‌کارها و تماس در یک صفحه.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حمیده صادقی | آرایشگر">
+<meta property="og:description" content="رزرو نوبت، خدمات، نمونه‌کارها و تماس — همه در یک صفحه.">
+<meta name="theme-color" content="#faf9f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  ============================================================
+  حمیده صادقی — آرایشگر | دیزاین مدرن و مینیمالیستی
+  راهنمای ویرایش سریع: جاهای قابل تغییر با ✏️ مشخص شده.
+  شماره تماس الان الکی است: 09120000000 — بعداً عوضش کن.
+  ============================================================
+-->
+<style>
+:root{
+  --bg:#faf9f7; --ink:#191919; --mut:#8b857e; --line:#e7e2db;
+  --card:#ffffff; --accent:#b59a7a; --accent-soft:#f1ebe3;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Vazirmatn',system-ui,sans-serif;font-weight:300;line-height:1.9;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.serif{font-family:'Cormorant Garamond','Vazirmatn',serif}
+.wrap{max-width:440px;margin:0 auto;padding:34px 24px 48px}
+.label{font-size:11px;letter-spacing:4px;color:var(--mut);font-weight:500;text-transform:uppercase}
+/* ——— پروفایل ——— */
+.profile{text-align:center;padding:14px 0 0;animation:fadeUp .9s var(--ease) both}
+.avatar{width:104px;height:104px;margin:0 auto 20px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;position:relative}
+.avatar span{font-size:44px;font-weight:200;color:var(--ink)}
+.avatar::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid var(--line)}
+.profile h1{font-size:30px;font-weight:600;line-height:1.4}
+.profile .latin{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:6px;color:var(--mut);margin-top:4px;text-transform:uppercase}
+.profile .role{margin-top:12px;font-size:14px;color:var(--mut)}
+.profile .role b{color:var(--ink);font-weight:500}
+.bio{margin:16px auto 0;max-width:340px;font-size:14.5px;color:var(--mut);line-height:2.1}
+.divider{height:1px;background:var(--line);margin:28px 0;border:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ——— دکمه اصلی ——— */
+.cta{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;padding:16px;border-radius:99px;font-size:15.5px;font-weight:500;letter-spacing:.5px;transition:all .35s var(--ease);animation:fadeUp .9s .08s var(--ease) both}
+.cta:hover{background:#000;transform:translateY(-2px);box-shadow:0 14px 28px rgba(0,0,0,.16)}
+.cta small{display:block;font-size:11.5px;font-weight:300;opacity:.65;margin-top:1px}
+.cta-ghost{display:block;width:100%;text-align:center;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:14px;border-radius:99px;font-size:14.5px;font-weight:500;margin-top:10px;transition:all .35s var(--ease)}
+.cta-ghost:hover{background:var(--ink);color:#fff}
+/* ——— شبکه‌های اجتماعی ——— */
+.socials{display:flex;justify-content:center;gap:12px;margin:26px 0 4px}
+.soc{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);transition:all .35s var(--ease)}
+.soc svg{width:21px;height:21px;fill:currentColor}
+.soc:hover{border-color:var(--ink);transform:translateY(-3px)}
+/* ——— بخش‌ها ——— */
+section{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.sec-head h2{font-size:17px;font-weight:600}
+.sec-head span{font-size:11px;letter-spacing:3px;color:var(--mut);text-transform:uppercase}
+.services{list-style:none}
+.services li{display:flex;align-items:baseline;gap:10px;padding:15px 2px;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.services li:hover{padding-inline-start:8px}
+.services li:last-child{border-bottom:none}
+.services .name{font-size:15px;font-weight:400}
+.services .dots{flex:1;border-bottom:1px dotted #cfc8bd;transform:translateY(-4px)}
+.services .price{font-size:13.5px;color:var(--mut);white-space:nowrap}
+.services .note{display:block;font-size:12.5px;color:var(--mut)}
+.links{display:flex;flex-direction:column}
+.link-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 2px;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.link-row:first-child{border-top:1px solid var(--line)}
+.link-row:hover{padding-inline-start:8px}
+.link-row b{font-size:15.5px;font-weight:500}
+.link-row small{display:block;color:var(--mut);font-size:12.5px}
+.link-row .arrow{font-size:18px;color:var(--mut);font-weight:200;transition:transform .3s var(--ease)}
+.link-row:hover .arrow{transform:translateX(-4px)}
+/* ——— گالری نمونه‌کار ——— */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{aspect-ratio:3/4;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:#fff;transition:transform .4s var(--ease)}
+.tile:hover{transform:scale(1.02)}
+.tile span{font-size:12.5px;font-weight:400;letter-spacing:.5px;position:relative;z-index:2}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 55%)}
+.tile.t1{background:linear-gradient(150deg,#d8c3a5,#a98d68)}
+.tile.t2{background:linear-gradient(150deg,#e8ddd0,#c4a882)}
+.tile.t3{background:linear-gradient(150deg,#b9a48d,#8a7360)}
+.tile.t4{background:linear-gradient(150deg,#e3d5c3,#b59a7a)}
+/* ——— اطلاعات ——— */
+.info-row{display:flex;justify-content:space-between;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.info-row:last-child{border-bottom:none}
+.info-row .k{color:var(--mut);font-size:13px}
+.info-row .v{text-align:left;font-weight:400}
+.info-row .v small{display:block;color:var(--mut);font-size:12px}
+.mini-actions{display:flex;gap:9px;margin-top:18px}
+.mini-btn{flex:1;text-align:center;padding:12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:500;cursor:pointer;transition:all .3s var(--ease)}
+.mini-btn:hover{border-color:var(--ink)}
+.mini-btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* ——— فوتر ——— */
+footer{text-align:center;margin-top:40px;color:var(--mut);font-size:12.5px;line-height:2.2}
+footer .latin{font-family:'Cormorant Garamond',serif;letter-spacing:5px;font-size:13px;text-transform:uppercase}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:99px;font-size:13px;font-weight:500;z-index:99;opacity:0;transition:all .4s var(--ease);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ پروفایل ============ -->
+  <!-- ✏️ نام، عنوان و بیو را اینجا عوض کن -->
+  <header class="profile">
+    <div class="label">Hair Studio</div>
+    <div class="avatar" style="margin-top:18px"><span>ح</span></div>
+    <h1>حمیده صادقی</h1>
+    <div class="latin">Hamide Sadeghi</div>
+    <p class="role"><b>آرایشگر</b> &nbsp;·&nbsp; Hair Stylist</p>
+    <p class="bio">زیبایی، ساده و دقیق. اینجا می‌تونی نوبت بگیری، خدمات رو ببینی و نمونه‌کارها رو تماشا کنی.</p>
+  </header>
+
+  <hr class="divider">
+
+  <!-- ✏️ لینک رزرو و شماره واتساپ — شماره الان الکی است -->
+  <a class="cta" href="https://wa.me/989120000000?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85%20%D9%86%D9%88%D8%A8%D8%AA%20%D8%A8%DA%AF%DB%8C%D8%B1%D9%85" target="_blank" rel="noopener">رزرو نوبت<small>در واتساپ پیام بده</small></a>
+  <a class="cta-ghost" href="https://instagram.com/hamidesadeghi" target="_blank" rel="noopener">مشاهده نمونه‌کارها در اینستاگرام</a>
+
+  <!-- ============ شبکه‌های اجتماعی ============ -->
+  <!-- ✏️ لینک هر شبکه را در href همان آیکون عوض کن -->
+  <nav class="socials" aria-label="شبکه‌های اجتماعی">
+    <a class="soc" href="https://instagram.com/hamidesadeghi" target="_blank" rel="noopener" aria-label="اینستاگرام"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.25.15 4.77 1.7 4.92 4.92.06 1.27.07 1.65.07 4.86s-.01 3.59-.07 4.86c-.15 3.22-1.66 4.77-4.92 4.92-1.3.06-1.7.07-4.9.07s-3.6-.01-4.9-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.1 15.6 2.1 15.2 2.1 12s.01-3.59.07-4.86C2.32 3.92 3.83 2.37 7.1 2.22 8.4 2.2 8.8 2.2 12 2.2zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2zm0 10.06a3.96 3.96 0 1 1 0-7.92 3.96 3.96 0 0 1 0 7.92zm6.36-11.85a1.43 1.43 0 1 0 0 2.86 1.43 1.43 0 0 0 0-2.86z"/></svg></a>
+    <a class="soc" href="https://t.me/hamidesadeghi" target="_blank" rel="noopener" aria-label="تلگرام"><svg viewBox="0 0 24 24"><path d="M21.9 4.6L18.8 19c-.23 1-.83 1.24-1.68.78l-4.65-3.43-2.24 2.16c-.25.25-.46.46-.94.46l.33-4.7L18.1 6.9c.37-.33-.08-.51-.58-.18L7 13.2 2.4 11.75c-1-.31-1.02-1-.21-1.48L20.2 3.8c.83-.3 1.55.2 1.7.8z"/></svg></a>
+    <a class="soc" href="https://wa.me/989120000000" target="_blank" rel="noopener" aria-label="واتساپ"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.83 14.12c-.25.7-1.45 1.33-2.02 1.42-.52.08-1.17.11-1.89-.12-.44-.14-1-.32-1.71-.63-3.02-1.3-4.99-4.34-5.14-4.54-.15-.2-1.23-1.63-1.23-3.11 0-1.48.78-2.21 1.05-2.51.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.18.01.44-.07.69.53.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.32-.13.62.18.3.8 1.32 1.71 2.14 1.18 1.05 2.17 1.38 2.47 1.53.3.15.48.13.65-.07.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.78.84 2.08.99.3.15.5.23.58.35.07.13.07.75-.18 1.45z"/></svg></a>
+  </nav>
+
+  <!-- ============ خدمات ============ -->
+  <!-- ✏️ اسم خدمت و قیمت را عوض کن؛ قیمت‌ها الان نمونه‌اند -->
+  <section class="reveal">
+    <div class="sec-head"><h2>خدمات</h2><span>Services</span></div>
+    <ul class="services">
+      <li><span class="name">کوتاهی مو</span><span class="dots"></span><span class="price">—</span></li>
+      <li><span class="name">رنگ و لایت</span><span class="dots"></span><span class="price">—</span></li>
+      <li><span class="name">کراتین و احیای مو</span><span class="dots"></span><span class="price">—</span></li>
+      <li><span class="name">براشینگ و شینیون</span><span class="dots"></span><span class="price">—</span></li>
+      <li><span class="name">اصلاح صورت و ابرو</span><span class="dots"></span><span class="price">—</span></li>
+      <li><span class="name">میکاپ عروس</span><span class="note">با رزرو قبلی</span><span class="dots"></span><span class="price">—</span></li>
+    </ul>
+    <p style="font-size:12.5px;color:var(--mut);margin-top:12px">قیمت دقیق به حجم و قد مو بستگی دارد — برای قیمت دقیق در واتساپ پیام بده.</p>
+  </section>
+
+  <!-- ============ لینک‌ها ============ -->
+  <section class="reveal">
+    <div class="sec-head"><h2>لینک‌ها</h2><span>Links</span></div>
+    <div class="links">
+      <a class="link-row" href="https://instagram.com/hamidesadeghi" target="_blank" rel="noopener"><span><b>نمونه‌کارها</b><small>تازه‌ترین کارها در اینستاگرام</small></span><span class="arrow">←</span></a>
+      <a class="link-row" href="https://wa.me/989120000000?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85%20%D9%86%D9%88%D8%A8%D8%AA%20%D8%A8%DA%AF%DB%8C%D8%B1%D9%85" target="_blank" rel="noopener"><span><b>رزرو نوبت</b><small>رزرو سریع در واتساپ</small></span><span class="arrow">←</span></a>
+      <a class="link-row" href="https://t.me/hamidesadeghi" target="_blank" rel="noopener"><span><b>کانال تلگرام</b><small>نوبت‌های خالی و تخفیف‌ها</small></span><span class="arrow">←</span></a>
+    </div>
+  </section>
+
+  <!-- ============ نمونه‌کار ============ -->
+  <!-- ✏️ به‌جای این کاشی‌های رنگی، عکس واقعی نمونه‌کار را بگذار -->
+  <section class="reveal">
+    <div class="sec-head"><h2>نمونه‌کارها</h2><span>Portfolio</span></div>
+    <div class="gallery">
+      <div class="tile t1"><span>رنگ و لایت</span></div>
+      <div class="tile t2"><span>کوتاهی</span></div>
+      <div class="tile t3"><span>کراتین</span></div>
+      <div class="tile t4"><span>شینیون</span></div>
+    </div>
+  </section>
+
+  <!-- ============ تماس و لوکیشن ============ -->
+  <!-- ✏️ شماره، آدرس و ساعت کاری را اینجا عوض کن -->
+  <section class="reveal">
+    <div class="sec-head"><h2>تماس و آدرس</h2><span>Contact</span></div>
+    <div class="info-row"><span class="k">شماره تماس</span><span class="v" dir="ltr">0912 000 0000</span></div>
+    <div class="info-row"><span class="k">ساعت کاری</span><span class="v">شنبه تا پنجشنبه<small>۹ صبح تا ۷ عصر</small></span></div>
+    <div class="info-row"><span class="k">آدرس</span><span class="v">تهران، خیابان مثال، پلاک ۱۲<small>نزدیک ایستگاه مترو مثال</small></span></div>
+    <div class="mini-actions">
+      <a class="mini-btn dark" href="tel:+989120000000">تماس بگیر</a>
+      <button class="mini-btn" type="button" data-copy="09120000000">کپی شماره</button>
+      <a class="mini-btn" href="https://maps.google.com/?q=Tehran" target="_blank" rel="noopener">مسیریابی</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="latin">Hamide Sadeghi</div>
+    حمیده صادقی — آرایشگر<br>
+    <span id="year"></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast">کپی شد</div>
+
+<script>
+var toast=document.getElementById('toast'),toastT;
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('show');},2200);}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){showToast('کپی شد');},function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast('کپی شد');}catch(e){}document.body.removeChild(ta);}
+}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copyText(b.getAttribute('data-copy'));});});
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
