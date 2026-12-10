@@ -399,6 +399,9 @@ footer .sig{margin-top:0}
 .foot-bottom .sig b{color:var(--txt)}
 .foot-top{color:var(--txt);text-decoration:none;font-size:14px;font-weight:800;transition:color .3s;white-space:nowrap}
 .foot-top:hover{color:var(--a1)}
+/* Floating back-to-top hides while the footer bottom bar is in view —
+   the footer has its own back-to-top pill, so the two never overlap. */
+#topBtn.hide-foot{opacity:0;pointer-events:none}
 @media(max-width:900px){
  .foot-grid{grid-template-columns:1fr 1fr;gap:36px 28px}
  .foot-brand{grid-column:1/-1}
@@ -408,7 +411,7 @@ footer .sig{margin-top:0}
  .foot-cta{padding:52px 20px 44px}
  .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px;padding:40px 20px 34px}
  .foot-brand{text-align:center}
- .foot-brand .logo{margin-bottom:12px}
+ .foot-brand .logo{margin-bottom:12px;text-align:center}
  .foot-brand p{margin-inline:auto}
  .foot-avail{margin-top:16px}
  .foot-col h4{margin-bottom:12px;font-size:14px}
@@ -680,6 +683,8 @@ const topBtn=document.getElementById('topBtn'),nav=document.getElementById('nav'
 addEventListener('scroll',()=>{const h=document.documentElement,st=h.scrollTop,mx=h.scrollHeight-h.clientHeight;
  prog.style.width=(mx?st/mx*100:0)+'%';nav.classList.toggle('scrolled',st>10);topBtn.classList.toggle('show',st>500)},{passive:true});
 topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+// Floating back-to-top hides while the footer bottom bar is visible.
+if('IntersectionObserver' in window){var fb=document.querySelector('.foot-bottom');if(fb)new IntersectionObserver(function(es){es.forEach(function(en){topBtn.classList.toggle('hide-foot',en.isIntersecting);});},{threshold:0}).observe(fb);}
 // Footer year — always current
 var fy=document.getElementById('footYear');if(fy)fy.textContent=new Date().getFullYear();
 </script>
